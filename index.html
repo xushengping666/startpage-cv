@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StartPage · 新标签页</title>
+<meta name="description" content="StartPage — 一个极简、好看的浏览器新标签页扩展。搜索、时钟、天气、笔记、Dock，一页搞定。">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --bg:#faf6ec; --ink:#173f3a; --teal:#0f766e; --teal-soft:#e3efe9;
+    --muted:#5b6f6a; --card:#ffffff; --line:#e7dfca;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#10201d; --ink:#e8f2ee; --teal:#2dd4bf; --teal-soft:#173330;
+           --muted:#9db8b0; --card:#162a26; --line:#24423c; }
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:88px 0 56px;text-align:center}
+  header img{width:96px;height:96px;border-radius:24px}
+  h1{font-size:44px;font-weight:700;letter-spacing:.5px;margin:24px 0 8px}
+  .tag{font-size:18px;color:var(--muted)}
+  .pill{display:inline-block;margin-top:20px;padding:6px 16px;border-radius:999px;
+        background:var(--teal-soft);color:var(--teal);font-size:14px;font-weight:600}
+  section{padding:24px 0}
+  h2{font-size:24px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{font-size:15px;color:var(--muted)}
+  .clock{font-size:56px;font-weight:200;text-align:center;padding:36px 0 8px;
+         font-variant-numeric:tabular-nums}
+  .date{text-align:center;color:var(--muted);padding-bottom:36px}
+  footer{padding:56px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--teal);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="StartPage 图标">
+    <h1>StartPage</h1>
+    <p class="tag">打开新标签页，就是一天的开始。</p>
+    <span class="pill">Edge / Chrome 扩展 · 极简设计</span>
+  </header>
+
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="date"></div>
+
+  <section>
+    <h2>它能做什么</h2>
+    <div class="grid">
+      <div class="card"><h3>多引擎搜索</h3><p>Bing、Google 等多引擎一键切换，带搜索建议与历史，前缀快速切换。</p></div>
+      <div class="card"><h3>时钟与天气</h3><p>大字时钟、农历日期、实时天气，一眼看清今天。</p></div>
+      <div class="card"><h3>笔记与稍后读</h3><p>随手记、待办、稍后阅读，都在新标签页里，不用再开别的软件。</p></div>
+      <div class="card"><h3>Dock 快捷方式</h3><p>常用网站放进 Dock，全局 Dock 在任何页面都能唤出。</p></div>
+      <div class="card"><h3>壁纸与主题</h3><p>图片、视频、Wallpaper Engine 壁纸，深浅色与 Monet 取色自动适配。</p></div>
+      <div class="card"><h3>会话快照</h3><p>一键保存和恢复整组标签页，工作学习场景快速切换。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>设计</h2>
+    <div class="grid">
+      <div class="card"><h3>极简扁平</h3><p>克制的配色与留白，Material You 风格，不花哨、不打扰。</p></div>
+      <div class="card"><h3>本地优先</h3><p>个人项目，无账号、无服务器、不收集数据，设置都在你自己电脑里。</p></div>
+      <div class="card"><h3>漂浮样式</h3><p>壁纸为先的新排布：细体大时钟、玻璃搜索框、底部胶囊组件。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>StartPage · 个人开发的新标签页扩展</p>
+    <p><a href="https://startpage.cv">startpage.cv</a></p>
+  </footer>
+</div>
+<script>
+  function tick(){
+    const now=new Date(), p=n=>String(n).padStart(2,'0');
+    document.getElementById('clock').textContent=
+      p(now.getHours())+':'+p(now.getMinutes())+':'+p(now.getSeconds());
+    const week=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    document.getElementById('date').textContent=
+      now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+week[now.getDay()];
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
