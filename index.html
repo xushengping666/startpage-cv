@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StartPage · 新标签页</title>
-<meta name="description" content="StartPage — 一个极简、好看的浏览器新标签页扩展。搜索、时钟、天气、笔记、Dock，一页搞定。">
+<meta name="description" content="StartPage — Windows 下自用的 Edge / Chrome 新标签页扩展。搜索、时钟天气、便签、Dock、壁纸、三种页面样式与 Monet 莫奈取色。">
 <link rel="icon" href="icon.png">
 <style>
   :root{
@@ -19,21 +19,30 @@
   body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
        background:var(--bg);color:var(--ink);line-height:1.7}
   .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-  header{padding:88px 0 56px;text-align:center}
+  header{padding:80px 0 48px;text-align:center}
   header img{width:96px;height:96px;border-radius:24px}
   h1{font-size:44px;font-weight:700;letter-spacing:.5px;margin:24px 0 8px}
   .tag{font-size:18px;color:var(--muted)}
   .pill{display:inline-block;margin-top:20px;padding:6px 16px;border-radius:999px;
         background:var(--teal-soft);color:var(--teal);font-size:14px;font-weight:600}
   section{padding:24px 0}
-  h2{font-size:24px;margin-bottom:20px}
+  h2{font-size:24px;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
   .card h3{font-size:17px;margin-bottom:6px}
   .card p{font-size:15px;color:var(--muted)}
-  .clock{font-size:56px;font-weight:200;text-align:center;padding:36px 0 8px;
+  .card .num{color:var(--teal);font-weight:700;font-size:14px}
+  .shot{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+  .style-card{padding:14px}
+  .style-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;
+                  border:1px solid var(--line);display:block;margin-bottom:14px}
+  .style-card .num,.style-card h3,.style-card p{padding:0 8px}
+  .style-card p{padding-bottom:8px}
+  .shot-cap{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 24px}
+  .clock{font-size:56px;font-weight:200;text-align:center;padding:32px 0 8px;
          font-variant-numeric:tabular-nums}
-  .date{text-align:center;color:var(--muted);padding-bottom:36px}
+  .date{text-align:center;color:var(--muted);padding-bottom:32px}
   .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
   .btn{display:inline-block;padding:12px 28px;border-radius:999px;font-size:16px;
        font-weight:600;text-decoration:none}
@@ -41,8 +50,12 @@
   @media (prefers-color-scheme: dark){ .btn-primary{color:#0b1f1c} }
   .btn-ghost{border:1px solid var(--line);color:var(--teal);background:var(--card)}
   .version{margin-top:14px;font-size:14px;color:var(--muted)}
+  ol.steps{padding-left:22px;color:var(--muted);font-size:15px}
+  ol.steps li{margin-bottom:6px}
+  ol.steps b{color:var(--ink)}
   footer{padding:56px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   footer a{color:var(--teal);text-decoration:none}
+  @media (max-width:560px){ h1{font-size:36px} .clock{font-size:44px} header{padding:56px 0 36px} }
 </style>
 </head>
 <body>
@@ -63,14 +76,48 @@
   <div class="date" id="date"></div>
 
   <section>
+    <h2>界面预览</h2>
+    <p class="sub">实际界面截图，壁纸与配色可自由更换。</p>
+    <a href="assets/preview.png"><img class="shot" src="assets/preview.png" alt="StartPage 界面预览" loading="lazy"></a>
+    <p class="shot-cap">主界面（点击看大图）</p>
+    <a href="assets/search-focus.png"><img class="shot" src="assets/search-focus.png" alt="搜索聚焦：背景虚化与每日一句" loading="lazy"></a>
+    <p class="shot-cap">搜索聚焦：背景全屏虚化 + 每日一句</p>
+  </section>
+
+  <section>
+    <h2>漂浮 · Floating</h2>
+    <p class="sub">v2.43.221 的样式三，壁纸为先，不用大卡片堆满屏幕。</p>
+    <div class="grid">
+      <div class="card"><h3>细体大时钟</h3><p>居中时钟与搜索，轻盈浮在壁纸之上，不遮挡画面。</p></div>
+      <div class="card"><h3>玻璃搜索框</h3><p>半透明搜索胶囊，多引擎、联想与历史都在里面。</p></div>
+      <div class="card"><h3>圆形快捷方式</h3><p>常用网站排成圆形图标，一眼找到、一点就开。</p></div>
+      <div class="card"><h3>右下角胶囊</h3><p>音乐与便签收进右下角小胶囊，需要时再展开。</p></div>
+      <div class="card"><h3>底部 Dock</h3><p>纤细的底部 Dock，拖动排序、悬停放大。</p></div>
+      <div class="card"><h3>Monet 动态色</h3><p>从壁纸提取 Material You 莫奈配色，界面自动跟随。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三种页面样式</h2>
+    <p class="sub">同一套功能，三种排布，随时切换。点击预览图可看大图。</p>
+    <div class="grid">
+      <div class="card style-card"><a href="assets/style1.png"><img src="assets/style1.png" alt="样式一标准预览：中央时钟、底部 Dock、右侧便签" loading="lazy"></a><p class="num">样式一 · 标准</p><h3>中央时钟</h3><p>中央时钟、底部 Dock、右侧便签，顶部搜索，保留壁纸氛围。</p></div>
+      <div class="card style-card"><a href="assets/style2.png"><img src="assets/style2.png" alt="样式二简洁预览：搜索与快捷方式图标网格" loading="lazy"></a><p class="num">样式二 · 简洁</p><h3>搜索与图标网格</h3><p>搜索 + 快捷方式图标网格，左上角九宫格入口，隐藏时钟、Dock 与便签。</p></div>
+      <div class="card style-card"><a href="assets/style3-matrix.png"><img src="assets/style3-floating.png" alt="样式三漂浮 Floating 预览：浅色模式、Monet 开，细体大时钟与底部 Dock" loading="lazy"></a><p class="num">样式三 · 漂浮 Floating</p><h3>壁纸为先</h3><p>居中时钟与搜索、圆形快捷方式、右下角音乐与便签胶囊、底部 Dock。预览为浅色 + Monet 开，点击看深浅色 × Monet 开关四状态大图。</p></div>
+    </div>
+  </section>
+
+  <section>
     <h2>它能做什么</h2>
     <div class="grid">
-      <div class="card"><h3>多引擎搜索</h3><p>Bing、Google 等多引擎一键切换，带搜索建议与历史，前缀快速切换。</p></div>
-      <div class="card"><h3>时钟与天气</h3><p>大字时钟、农历日期、实时天气，一眼看清今天。</p></div>
-      <div class="card"><h3>笔记与稍后读</h3><p>随手记、待办、稍后阅读，都在新标签页里，不用再开别的软件。</p></div>
-      <div class="card"><h3>Dock 快捷方式</h3><p>常用网站放进 Dock，全局 Dock 在任何页面都能唤出。</p></div>
-      <div class="card"><h3>壁纸与主题</h3><p>图片、视频、Wallpaper Engine 壁纸，深浅色与 Monet 取色自动适配。</p></div>
+      <div class="card"><h3>多引擎搜索</h3><p>多引擎切换、搜索联想与历史，<code>!前缀</code> 临时换引擎；聚焦时背景全屏虚化 + 每日一句。</p></div>
+      <div class="card"><h3>时钟与天气</h3><p>大字时钟与实时天气，一眼看清今天。</p></div>
+      <div class="card"><h3>便签与稍后阅读</h3><p>随手记、待办、稍后阅读（Alt+R），都在新标签页里。</p></div>
+      <div class="card"><h3>Dock 快捷方式</h3><p>拖动排序、悬停放大，全局 Dock 在任何页面都能唤出。</p></div>
+      <div class="card"><h3>壁纸与主题</h3><p>渐变、图片、视频与 Wallpaper Engine 壁纸，轮播、遮罩、模糊；深浅色、跟随时间或系统，Monet 莫奈取色。</p></div>
       <div class="card"><h3>会话快照</h3><p>一键保存和恢复整组标签页，工作学习场景快速切换。</p></div>
+      <div class="card"><h3>SPBridge 多线程下载</h3><p>可选 Windows 增强：浏览器下载交给 SPBridge，1–64 线程分段下载，SHA-256 校验，失败自动回退浏览器。</p></div>
+      <div class="card"><h3>音乐组件</h3><p>系统媒体会话驱动，黑胶唱片、封面取色，控制、进度与音量都在页面上。</p></div>
     </div>
   </section>
 
@@ -79,8 +126,18 @@
     <div class="grid">
       <div class="card"><h3>极简扁平</h3><p>克制的配色与留白，Material You 风格，不花哨、不打扰。</p></div>
       <div class="card"><h3>本地优先</h3><p>个人项目，无账号、无服务器、不收集数据，设置都在你自己电脑里。</p></div>
-      <div class="card"><h3>漂浮样式</h3><p>壁纸为先的新排布：细体大时钟、玻璃搜索框、底部胶囊组件。</p></div>
     </div>
+  </section>
+
+  <section>
+    <h2>安装</h2>
+    <p class="sub">支持 Edge / Chrome（Manifest V3，版本 ≥ 88）。</p>
+    <ol class="steps">
+      <li>下载最新版发布包并<b>全部解压</b>（别在压缩包里直接点开）。</li>
+      <li>地址栏打开 <b>edge://extensions</b>（Chrome 为 chrome://extensions），打开<b>开发人员模式</b>。</li>
+      <li>点<b>加载解压缩的扩展</b>，选择里面能看到 <b>manifest.json</b> 的文件夹。</li>
+      <li>可选：安装 SPBridge 获得多线程下载与音乐组件等 Windows 增强。</li>
+    </ol>
   </section>
 
   <footer>
