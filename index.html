@@ -34,6 +34,13 @@
   .clock{font-size:56px;font-weight:200;text-align:center;padding:36px 0 8px;
          font-variant-numeric:tabular-nums}
   .date{text-align:center;color:var(--muted);padding-bottom:36px}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:12px 28px;border-radius:999px;font-size:16px;
+       font-weight:600;text-decoration:none}
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0b1f1c} }
+  .btn-ghost{border:1px solid var(--line);color:var(--teal);background:var(--card)}
+  .version{margin-top:14px;font-size:14px;color:var(--muted)}
   footer{padding:56px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   footer a{color:var(--teal);text-decoration:none}
 </style>
@@ -45,6 +52,11 @@
     <h1>StartPage</h1>
     <p class="tag">打开新标签页，就是一天的开始。</p>
     <span class="pill">Edge / Chrome 扩展 · 极简设计</span>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/xushengping666/startpage-newtab/releases/latest">下载最新版</a>
+      <a class="btn btn-ghost" href="https://github.com/xushengping666/startpage-newtab">GitHub 源码</a>
+    </div>
+    <p class="version">最新版本 v2.43.221 · build 1033，含漂浮 Floating 样式</p>
   </header>
 
   <div class="clock" id="clock">--:--:--</div>
@@ -73,7 +85,7 @@
 
   <footer>
     <p>StartPage · 个人开发的新标签页扩展</p>
-    <p><a href="https://startpage.cv">startpage.cv</a></p>
+    <p><a href="https://startpage.cv">startpage.cv</a> · <a href="https://github.com/xushengping666/startpage-newtab/releases/latest">下载</a> · <a href="https://github.com/xushengping666/startpage-newtab">GitHub</a></p>
   </footer>
 </div>
 <script>
